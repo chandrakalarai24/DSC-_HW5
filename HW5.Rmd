@@ -1,0 +1,64 @@
+---
+title: "HW5"
+output: html_document
+date: "2026-03-23"
+---
+
+```{r}
+# Load necessary libraries
+library(ggplot2)
+library(dplyr)
+library(maps)
+
+# (a) Load US state data and filter for California
+states_data <- map_data("state")
+california <- states_data %>% 
+  filter(region == "california")
+
+# (b) Load your wind turbine data
+# Ensure wind_turbines.rda is in your working directory or DATA folder
+load("C:/Users/ckrai/Desktop/Winter 2026/Data visualization/Slides13_Geo_Rscripts_Data/Slides13_Geo_Rscripts_Data/wind_turbines.rda") 
+
+# Filter for turbines located in California
+# Note: This assumes your data has a column named 't_state' or 'state'
+wind_ca <- wind_turbines %>% 
+  filter(t_state == "CA")
+
+# (c) & (d) Visualize California and overlay turbine locations
+
+ggplot() +
+  # Draw the state polygon
+  geom_polygon(data = california, 
+               aes(x = long, y = lat, group = group), 
+               fill = "#34678c", color = "white") +
+  # Add turbine points
+  geom_point(data = wind_ca, 
+             aes(x = xlong, y = ylat), 
+             color = "#ff7f5e", alpha = 0.6, size = 1) +
+  # Cleanup and formatting
+  coord_fixed(1.3) + # Maintains aspect ratio
+  guides(fill = "none") +
+  theme_minimal() +
+  labs(x = "long", y = "lat")
+
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
